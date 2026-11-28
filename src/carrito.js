@@ -20,4 +20,13 @@ export class Carrito {
     if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) throw new Error('Descuento inválido');
     return redondear(this.subtotal() * (1 - descuento / 100));
   }
+  actualizarCantidad(id, cantidad) {
+    validarCantidad(cantidad);
+    if (!this.#productos.has(id)) throw new Error('Producto inexistente');
+    this.#productos.get(id).cantidad = cantidad;
+  }
+  eliminar(id) {
+    if (!this.#productos.has(id)) throw new Error('Producto inexistente');
+    this.#productos.delete(id);
+  }
 }
