@@ -20,3 +20,9 @@ describe('RF-02 / RF-03: importes', () => {
   it.each([-1,101,NaN,Infinity,'10'])('TC-12 descuento inválido %s', d => expect(() => c.total(d)).toThrow('Descuento inválido'));
   it('TC-13 redondea centavos', () => { c.agregar({...producto,precio:0.1,cantidad:3}); expect(c.subtotal()).toBe(0.3); });
 });
+describe('RF-04 / RF-05: modificar', () => {
+  it('TC-14 actualiza cantidad', () => { c.agregar(producto); c.actualizarCantidad('A',3); expect(c.subtotal()).toBe(7.5); });
+  it('TC-15 elimina producto', () => { c.agregar(producto); c.eliminar('A'); expect(c.listar()).toEqual([]); expect(c.total()).toBe(0); });
+  it.each([0,-2,1.2,'3'])('TC-16 actualización inválida %s', n => { c.agregar(producto); expect(() => c.actualizarCantidad('A',n)).toThrow('Cantidad inválida'); expect(c.subtotal()).toBe(5); });
+  it('TC-17 ID inexistente', () => { expect(() => c.actualizarCantidad('X',1)).toThrow('Producto inexistente'); expect(() => c.eliminar('X')).toThrow('Producto inexistente'); });
+});
