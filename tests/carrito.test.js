@@ -13,3 +13,10 @@ describe('RF-01 / RF-05: agregar', () => {
   it.each(['', ' ', null])('TC-07 nombre inválido %s', nombre => expect(() => c.agregar({...producto,nombre})).toThrow('Nombre inválido'));
   it('TC-08 protege los datos internos', () => { c.agregar(producto); c.listar()[0].cantidad=9; expect(c.listar()[0].cantidad).toBe(2); });
 });
+describe('RF-02 / RF-03: importes', () => {
+  it('TC-09 carrito vacío', () => { expect(c.subtotal()).toBe(0); expect(c.total()).toBe(0); });
+  it('TC-10 suma productos', () => { c.agregar(producto); c.agregar({...producto,id:'B',precio:1.25}); expect(c.subtotal()).toBe(7.5); });
+  it.each([[0,5],[20,4],[100,0],[99.99,0]])('TC-11 descuento %s', (d, esperado) => { c.agregar(producto); expect(c.total(d)).toBe(esperado); });
+  it.each([-1,101,NaN,Infinity,'10'])('TC-12 descuento inválido %s', d => expect(() => c.total(d)).toThrow('Descuento inválido'));
+  it('TC-13 redondea centavos', () => { c.agregar({...producto,precio:0.1,cantidad:3}); expect(c.subtotal()).toBe(0.3); });
+});
