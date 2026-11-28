@@ -1,3 +1,5 @@
+function redondear(valor) { return Math.round((valor + Number.EPSILON) * 100) / 100; }
+
 function validarCantidad(cantidad) {
   if (!Number.isSafeInteger(cantidad) || cantidad <= 0) throw new Error('Cantidad inválida');
 }
@@ -13,9 +15,9 @@ export class Carrito {
     this.#productos.set(id, { id, nombre, precio, cantidad });
   }
   listar() { return [...this.#productos.values()].map(p => ({ ...p })); }
-  subtotal() { return Math.round(this.listar().reduce((s, p) => s + p.precio * p.cantidad, 0) * 100) / 100; }
+  subtotal() { return redondear(this.listar().reduce((s, p) => s + p.precio * p.cantidad, 0)); }
   total(descuento = 0) {
     if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) throw new Error('Descuento inválido');
-    return Math.round(this.subtotal() * (1 - descuento / 100) * 100) / 100;
+    return redondear(this.subtotal() * (1 - descuento / 100));
   }
 }
