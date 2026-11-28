@@ -13,4 +13,9 @@ export class Carrito {
     this.#productos.set(id, { id, nombre, precio, cantidad });
   }
   listar() { return [...this.#productos.values()].map(p => ({ ...p })); }
+  subtotal() { return Math.round(this.listar().reduce((s, p) => s + p.precio * p.cantidad, 0) * 100) / 100; }
+  total(descuento = 0) {
+    if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) throw new Error('Descuento inválido');
+    return Math.round(this.subtotal() * (1 - descuento / 100) * 100) / 100;
+  }
 }
