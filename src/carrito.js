@@ -22,11 +22,15 @@ export class Carrito {
   }
   actualizarCantidad(id, cantidad) {
     validarCantidad(cantidad);
-    if (!this.#productos.has(id)) throw new Error('Producto inexistente');
-    this.#productos.get(id).cantidad = cantidad;
+    this.#buscar(id).cantidad = cantidad;
   }
   eliminar(id) {
-    if (!this.#productos.has(id)) throw new Error('Producto inexistente');
+    this.#buscar(id);
     this.#productos.delete(id);
+  }
+  #buscar(id) {
+    const producto = this.#productos.get(id);
+    if (!producto) throw new Error('Producto inexistente');
+    return producto;
   }
 }
